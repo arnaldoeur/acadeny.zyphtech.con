@@ -1,63 +1,105 @@
-import React, { useState } from 'react';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import React from 'react';
+import { ArrowRight, Play, Award } from 'lucide-react';
 import { WHATSAPP_LINK } from '../constants';
+import heroBg from '../assets/hero-bg.jpg';
 
-const Hero: React.FC = () => {
+interface HeroProps {
+  onOpenModal: () => void;
+}
+
+import { useLanguage } from '../LanguageContext';
+
+interface HeroProps {
+  onOpenModal: () => void;
+  onOpenTour?: () => void;
+}
+
+const Hero: React.FC<HeroProps> = ({ onOpenModal, onOpenTour }) => {
+  const { t } = useLanguage();
+
   return (
-    <section id="hero" className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+    <section id="hero" className="relative h-screen flex items-center overflow-hidden">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
-          alt="Students graduating" 
-          className="w-full h-full object-cover"
+        <img
+          src={heroBg}
+          alt="Chandigarh University Campus"
+          className="w-full h-full object-cover scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-red-900/90 to-slate-900/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/80 to-slate-900/40 z-10"></div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left pt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 pt-20">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 border border-red-400/30 text-red-100 text-sm font-medium mb-6 backdrop-blur-sm">
-            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-            Admissions Open for 2024/2025
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/30 text-red-500 text-sm font-semibold mb-6">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75 animate-ping"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+            </span>
+            {t.hero.tag}
           </div>
-          
-          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-serif font-bold text-white leading-tight mb-6">
-            Study in India with <br />
-            <span className="text-red-400">Real Support</span> & <br />
-            <span className="text-yellow-400">Real Scholarships</span>
+
+          <h1 className="text-5xl md:text-7xl font-serif font-bold text-white leading-tight mb-6">
+            {t.hero.title.replace('Índia', '').replace('India', '')}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-500">
+              {t.hero.title.includes('Índia') ? 'Índia' : 'India'}
+            </span>
           </h1>
-          
-          <p className="text-lg sm:text-xl text-gray-200 mb-8 max-w-2xl font-light">
-            We connect African students to globally recognized universities in India with transparent guidance, up to 50% partial scholarships, and a community that cares.
+
+          <p className="text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl font-light">
+            {t.hero.description}
           </p>
-          
+
           <div className="flex flex-col sm:flex-row gap-4">
-            <a 
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-8 py-4 bg-green-500 hover:bg-green-600 text-white rounded-full font-bold transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-green-500/30"
+            <button
+              onClick={onOpenModal}
+              className="px-8 py-4 bg-red-600 hover:bg-red-700 text-white rounded-full font-bold text-lg transition-all transform hover:scale-105 flex items-center justify-center gap-2 shadow-lg shadow-red-600/30"
             >
-              <MessageCircle size={20} />
-              Apply via WhatsApp
-            </a>
-            <a 
-              href="#about"
-              className="flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white border border-white/30 rounded-full font-semibold transition-all backdrop-blur-sm"
+              {t.hero.cta} <ArrowRight size={20} />
+            </button>
+            <button
+              onClick={onOpenTour}
+              className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/30 rounded-full font-bold text-lg transition-all flex items-center justify-center gap-2"
             >
-              Learn More
-              <ArrowRight size={20} />
-            </a>
+              {t.hero.secondaryCta} <Award size={20} />
+            </button>
+          </div>
+
+          <div className="mt-12 flex items-center gap-8 border-t border-white/10 pt-8">
+            <div>
+              <div className="text-3xl font-bold text-white font-serif">A+</div>
+              <div className="text-slate-400 text-xs uppercase tracking-widest font-bold">{t.hero.stats.naac}</div>
+            </div>
+            <div className="h-10 w-px bg-slate-700"></div>
+            <div>
+              <div className="text-3xl font-bold text-white font-serif">TOP 2%</div>
+              <div className="text-slate-400 text-xs uppercase tracking-widest font-bold">{t.hero.stats.ranking}</div>
+            </div>
+            <div className="h-10 w-px bg-slate-700"></div>
+            <div>
+              <div className="text-3xl font-bold text-white font-serif">50%</div>
+              <div className="text-slate-400 text-xs uppercase tracking-widest font-bold">{t.hero.stats.scholarship}</div>
+            </div>
           </div>
         </div>
       </div>
-      
-      {/* Scroll Down Indicator */}
-      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block text-white/50">
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-        </svg>
+
+      {/* Hero Stats Card - Floating */}
+      <div className="hidden lg:block absolute right-20 bottom-32 z-20 max-w-xs transition-all duration-1000">
+        <div className="bg-slate-900/80 backdrop-blur-xl p-6 rounded-2xl border border-white/10 shadow-2xl">
+          <div className="flex items-center gap-4 mb-4">
+            <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center text-white">
+              <Award size={24} />
+            </div>
+            <div>
+              <div className="text-white font-bold text-sm">{t.hero.badge.title}</div>
+              <div className="text-red-500 font-bold">{t.hero.badge.date}</div>
+            </div>
+          </div>
+          <p className="text-slate-400 text-xs leading-relaxed">
+            {t.hero.badge.text}
+          </p>
+        </div>
       </div>
     </section>
   );
