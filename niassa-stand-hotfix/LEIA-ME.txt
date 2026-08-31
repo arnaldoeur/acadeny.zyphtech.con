@@ -1,0 +1,42 @@
+# Hotfix Niassa Stand — gravar visitantes
+
+O dashboard mostra visitas com género e 0 registos completos porque
+`POST /stand/interacoes` devolve HTTP 500 quando o formulário traz o
+objecto `visitor` (nome, email, contacto). O ecrã mesmo assim diz
+"obrigado" e guarda uma cópia no tablet.
+
+## 1. Enviar para o Hostinger (hoje)
+
+No File Manager do site **stand.zyphtech.com**, na pasta `public` ou
+`public_html` (a mesma onde está `index.php` do Laravel):
+
+1. Enviar `salvar-visitante.php`
+2. Enviar `recuperar-fila.html`
+3. Enviar `importar-fila.php`
+4. Substituir o JS do kiosk (mesmo nome, não mudar o HTML):
+
+   `build/assets/app-D95rSbkl.js`
+
+   pelo ficheiro deste pasta `app-D95rSbkl.js`.
+
+Depois de substituir o JS, novos formulários passam a gravar mesmo
+quando a rota original continua a falhar.
+
+## 2. Recuperar os de hoje
+
+Nos telemóveis/tablets do stand, abrir:
+
+https://stand.zyphtech.com/recuperar-fila.html
+
+1. Confirmar quantos itens estão na fila
+2. Descarregar JSON (cópia de segurança)
+3. Clicar **Reenviar para o servidor**
+
+Se a fila estiver vazia, os dados já não estão nesse aparelho
+(cache limpa, outro browser, ou outro dispositivo).
+
+## 3. Confirmar
+
+Preencha um visitante de teste no ecrã do stand. No admin,
+"Registos completos" deve subir de 0. Nome, email e contacto
+devem aparecer em Visitantes.
